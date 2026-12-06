@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c1630" />
+    <meta name="robots" content="noindex" />
+    <title>QueTasa — Tasa BCV y USDT del día</title>
+    <meta
+      name="description"
+      content="Calculadora, listas de precios y recibos de Pago Móvil. Gratis para iPhone y Android."
+    />
+    <link rel="icon" href="../favicon.png" />
+    <!-- Preview card WhatsApp shows next to a shared receipt or price list. -->
+    <meta property="og:title" content="QueTasa — Tasa BCV y USDT del día" />
+    <meta
+      property="og:description"
+      content="Calculadora, listas de precios y recibos de Pago Móvil. Gratis para iPhone y Android."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tecniangelo.com/qt" />
+    <meta property="og:image" content="https://tecniangelo.com/icon.png" />
+    <script>
+      // Short link printed on receipts and price lists shared from QueTasa
+      // (lib/shareLink.ts in the app). Sends each phone to its own store.
+      // `?s=<source>` names where the link was seen (default: a shared receipt);
+      // on Android it reaches Play Console as the install's utm_source.
+      (() => {
+        const APP_STORE = "https://apps.apple.com/us/app/quetasa/id6781491111";
+        const PLAY_STORE =
+          "https://play.google.com/store/apps/details?id=com.tecniangelo.quetasa";
+        const raw = new URLSearchParams(window.location.search).get("s") || "";
+        const source = /^[a-z0-9_-]{1,24}$/.test(raw) ? raw : "recibo";
+
+        const userAgent = navigator.userAgent || "";
+        const platform =
+          navigator.userAgentData?.platform || navigator.platform || "";
+        const isIPadOS = platform === "MacIntel" && navigator.maxTouchPoints > 1;
+        const isIOS = /iPad|iPhone|iPod/i.test(userAgent) || isIPadOS;
+        const isAndroid = /Android/i.test(userAgent) || /Android/i.test(platform);
+
+        const referrer = encodeURIComponent(
+          `utm_source=${source}&utm_medium=share&utm_campaign=qt`,
+        );
+        const destination = isIOS
+          ? `${APP_STORE}?ct=${source}`
+          : isAndroid
+            ? `${PLAY_STORE}&referrer=${referrer}`
+            : "/quetasa/?choose=1";
+
+        window.location.replace(destination);
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p><a href="/quetasa/?choose=1">Descargar QueTasa</a></p>
+    </noscript>
+  </body>
+</html>
